@@ -1,9 +1,7 @@
 class Solution:
     def checkString(self, s: str) -> bool:
-        met = False
-        for l in s:
-            if l == "b":
-                met = True
-            if met and l == "a":
-                return False
+        met_b = False
+        for c in s:
+            if c == 'a' and met_b: return False
+            if c == 'b': met_b = True
         return True
